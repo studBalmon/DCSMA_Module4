@@ -6,9 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.*
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
-import kotlin.random.Random
 import kotlin.system.measureTimeMillis
 
 class MainActivity : AppCompatActivity() {
@@ -46,8 +44,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------- USERS ----------------
-
     private suspend fun loadUsers(): List<String> {
         return try {
             delay(1800)
@@ -62,8 +58,6 @@ class MainActivity : AppCompatActivity() {
             emptyList()
         }
     }
-
-    // ---------------- SALES ----------------
 
     private suspend fun loadSales(): Map<String, Int> {
         return try {
@@ -80,8 +74,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------- WEATHER ----------------
-
     private suspend fun loadWeather(): List<String> {
         return try {
             delay(2500)
@@ -97,16 +89,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------- FILE ----------------
-
     private fun readAsset(fileName: String): String {
         return assets.open(fileName)
             .bufferedReader()
             .use { it.readText() }
     }
 }
-
-// ---------------- DATA CLASSES ----------------
 
 @Serializable
 data class User(val id: Int, val name: String)
