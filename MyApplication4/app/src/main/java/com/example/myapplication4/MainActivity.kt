@@ -82,7 +82,8 @@ class PostRepository(private val context: Context) {
     suspend fun getCommentsForPost(postId: Int): List<Comment> {
         delay(400)
         val json = loadJson("comments.json")
-        return Gson().fromJson(json, Array<Comment>::class.java).toList().filter { it.postId == postId }
+        return Gson().fromJson(json, Array<Comment>::class.java).toList()
+            .filter { it.postId == postId }
     }
 }
 
@@ -141,10 +142,12 @@ class PostsViewModel(private val repository: PostRepository) : ViewModel() {
                     _postsState.update { currentList ->
                         if (index < currentList.size) {
                             currentList.toMutableList().apply {
-                                set(index, currentList[index].copy(
-                                    avatarState = avatarState,
-                                    commentsState = commentsState
-                                ))
+                                set(
+                                    index, currentList[index].copy(
+                                        avatarState = avatarState,
+                                        commentsState = commentsState
+                                    )
+                                )
                             }
                         } else currentList
                     }
@@ -221,6 +224,7 @@ fun PostCard(postUi: PostUiState) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp))
                     Text("Загрузка автора...")
                 }
+
                 is LoadState.Ready -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
@@ -231,6 +235,7 @@ fun PostCard(postUi: PostUiState) {
                         Text(avatar.data.name, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
+
                 is LoadState.Error -> Text("Не удалось загрузить автора")
             }
 
@@ -241,6 +246,7 @@ fun PostCard(postUi: PostUiState) {
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                     Text("Загрузка комментариев...")
                 }
+
                 is LoadState.Ready -> {
                     Text("Комментарии (${comments.data.size}):")
                     Column {
@@ -249,6 +255,7 @@ fun PostCard(postUi: PostUiState) {
                         }
                     }
                 }
+
                 is LoadState.Error -> Text("Не удалось загрузить комментарии")
             }
         }

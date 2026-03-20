@@ -19,8 +19,6 @@ import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.io.InputStream
 
-// Активити
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +29,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// класс данных
 
 @Serializable
 data class Repo(
@@ -41,7 +38,6 @@ data class Repo(
     val language: String
 )
 
-// экран
 
 @Composable
 fun RepositorySearchScreen(modifier: Modifier = Modifier) {
@@ -82,7 +78,6 @@ fun RepositorySearchScreen(modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        //  Поле поиска
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { query ->
@@ -98,7 +93,6 @@ fun RepositorySearchScreen(modifier: Modifier = Modifier) {
                         }
                         if (isActive) searchResults = results
                     } catch (e: CancellationException) {
-                        // игнор
                     } finally {
                         if (isActive) isLoading = false
                     }
@@ -112,7 +106,6 @@ fun RepositorySearchScreen(modifier: Modifier = Modifier) {
             singleLine = true
         )
 
-        //  Состояния
         when {
             isInitialLoading -> LoadingState()
             errorMessage != null -> ErrorState(errorMessage!!) {
@@ -132,6 +125,7 @@ fun RepositorySearchScreen(modifier: Modifier = Modifier) {
                     }
                 }
             }
+
             repositories.isEmpty() -> EmptyState()
             else -> {
                 if (isLoading) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
@@ -160,7 +154,6 @@ fun RepositorySearchScreen(modifier: Modifier = Modifier) {
     }
 }
 
-// загрузка файла
 private suspend fun loadRepositoriesFromJson(context: android.content.Context): List<Repo> =
     withContext(Dispatchers.IO) {
         delay(1000)
@@ -170,7 +163,7 @@ private suspend fun loadRepositoriesFromJson(context: android.content.Context): 
             .decodeFromString<List<Repo>>(jsonString)
     }
 
-// поиск
+
 private suspend fun performSearch(repositories: List<Repo>, query: String): List<Repo> =
     withContext(Dispatchers.Default) {
         delay(100)
@@ -183,7 +176,8 @@ private suspend fun performSearch(repositories: List<Repo>, query: String): List
     }
 
 
-@Composable private fun LoadingState() {
+@Composable
+private fun LoadingState() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator()
@@ -193,7 +187,8 @@ private suspend fun performSearch(repositories: List<Repo>, query: String): List
     }
 }
 
-@Composable private fun ErrorState(message: String, onRetry: () -> Unit) {
+@Composable
+private fun ErrorState(message: String, onRetry: () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("Ошибка", color = MaterialTheme.colorScheme.error)
@@ -205,13 +200,15 @@ private suspend fun performSearch(repositories: List<Repo>, query: String): List
     }
 }
 
-@Composable private fun EmptyState() {
+@Composable
+private fun EmptyState() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text("Нет доступных репозиториев")
     }
 }
 
-@Composable private fun RepositoryItem(repo: Repo) {
+@Composable
+private fun RepositoryItem(repo: Repo) {
     Card(
         Modifier
             .fillMaxWidth()

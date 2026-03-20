@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Название приложения -->
+    <string name="app_name">MyApplication10</string>
+
+    <!-- Текст кнопки -->
+    <string name="button_get_address">Получить адрес</string>
+    <string name="button_loading">Загрузка...</string>
+
+    <!-- Сообщения об ошибках -->
+    <string name="error_permission_denied">Разрешение на доступ к местоположению отклонено</string>
+    <string name="error_gps_disabled">GPS выключен. Включите GPS для определения местоположения</string>
+    <string name="error_no_internet">Нет интернет-соединения. Требуется для определения адреса</string>
+    <string name="error_location_not_found">Не удалось определить местоположение</string>
+    <string name="error_address_not_found">Не удалось определить адрес по координатам</string>
+    <string name="error_geocoder">Ошибка геокодера</string>
+
+    <!-- Сообщение тоста о разрешениях -->
+    <string name="toast_permission_required">Для работы приложения требуется разрешение на доступ к местоположению</string>
+</resources>
